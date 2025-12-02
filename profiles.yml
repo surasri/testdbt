@@ -1,0 +1,20 @@
+customer_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      user: dbt_user
+      warehouse: COMPUTE_WH
+      database: ANALYTICS_DBT
+      schema: DEV_BRONZE
+
+    prod:
+      type: snowflake
+      role: ACCOUNTADMIN
+      user: dbt_user
+      warehouse: COMPUTE_WH
+      database: ANALYTICS_DBT
+      schema: PROD_BRONZE
+      
+    

@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw landing zone from external systems"
+    database: RAW_DB
+    schema: PUBLIC
+
+    tables:
+      - name: customers
+        description: "Raw customers table"
+        columns:
+          - name: id
+            description: "Primary key from source"
+            tests:
+              - not_null
+          - name: email
+            description: "Customer email address"
+          - name: first_name
+          - name: last_name
+          - name: status
+          - name: updated_at
+
+        # Optional: freshness testing
+        freshness:
+          warn_after: {count: 1, period: hour}
+          error_after: {count: 3, period: hour}

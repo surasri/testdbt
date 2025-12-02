@@ -1,0 +1,29 @@
+name: customer_analytics
+version: 1.0.0
+config-version: 2
+profile: user
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+models:
+  customer_analytics:
+    Bronze:
+      +schema: "DEV_BRONZE"
+      +materialized: table
+
+    Silver:
+      +schema: "DEV_SILVER"
+      +materialized: table
+
+    Gold:
+      +schema: "DEV_GOLD"
+      +materialized: view
